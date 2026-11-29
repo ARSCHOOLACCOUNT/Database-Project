@@ -2,10 +2,15 @@
 <head><title>Devices</title></head>
 <body>
 <h1>Devices</h1>
+{% if rows %}
 <ul>
 {% for row in rows %}
 <li><a href="/device_os?deviceID={{ row[0] }}">{{ row[1] }}</a></li>
 {% endfor %}
 </ul>
+{% else %}
+<p>No devices added yet.</p>
+{% endif %}
+<p><a href="/">Home</a></p>
 </body>
 </html>

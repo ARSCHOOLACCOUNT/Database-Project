@@ -1,0 +1,17 @@
+<html>
+<head><title>Devices by Category</title></head>
+<body>
+<h1>{{ category[0] }} devices</h1>
+{% if rows %}
+<table border="1">
+<tr><th>Model Name</th><th>Release Year</th><th>Base Price</th></tr>
+{% for row in rows %}
+<tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+{% endfor %}
+</table>
+{% else %}
+<p>No devices found in this price range.</p>
+{% endif %}
+<p><a href="/categories">Back to Categories</a> | <a href="/">Home</a></p>
+</body>
+</html>

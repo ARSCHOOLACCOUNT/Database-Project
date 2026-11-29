@@ -1,0 +1,17 @@
+<html>
+<head><title>Device Variants</title></head>
+<body>
+<h1>Variants for {{ device[0] }}</h1>
+{% if rows %}
+<table border="1">
+<tr><th>Variant #</th><th>Color</th><th>Storage</th><th>Price</th></tr>
+{% for row in rows %}
+<tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td></tr>
+{% endfor %}
+</table>
+{% else %}
+<p>No variants added for this device yet.</p>
+{% endif %}
+<p><a href="/result">Back to Devices</a> | <a href="/">Home</a></p>
+</body>
+</html>

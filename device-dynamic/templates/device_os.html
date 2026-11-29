@@ -3,11 +3,17 @@
 <body>
 <h1>Operating Systems for {{ device[0] }}</h1>
 <table border="1">
-<tr><th>OS Name</th><th>Version</th><th>Developer</th></tr>
+<tr><th>OS Name</th><th>Version</th><th>Developer</th><th>Actions</th></tr>
 {% for row in rows %}
-<tr>{% for item in row %}<td>{{ item }}</td>{% endfor %}</tr>
+<tr>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+<td>{{ row[3] }}</td>
+<td><a href="/remove_os?deviceID={{ deviceID }}&osID={{ row[0] }}">Remove</a></td>
+</tr>
 {% endfor %}
 </table>
 <p><a href="/devices">Back to Devices</a></p>
+<p><a href="/add_os?deviceID={{ deviceID }}">Add another OS</a></p>
 </body>
 </html>

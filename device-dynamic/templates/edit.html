@@ -1,0 +1,14 @@
+<html>
+<head><title>Edit Device</title></head>
+<body>
+<h1>Edit Device</h1>
+<form method="GET" action="/update">
+<input type="hidden" name="deviceID" value="{{ device[0] }}">
+Model Name: <input type="text" name="modelName" value="{{ device[1] }}" required><br>
+Release Year: <input type="number" name="releaseYear" value="{{ device[2] }}" required><br>
+Base Price: <input type="number" step="0.01" name="basePrice" value="{{ device[3] }}" required><br>
+<input type="submit" value="Update">
+</form>
+<p><a href="/result">Back to Devices</a> | <a href="/">Home</a></p>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<html>
+<head><title>Devices by Manufacturer</title></head>
+<body>
+<h1>Devices made by {{ manufacturer[0] }}</h1>
+{% if rows %}
+<table border="1">
+<tr><th>Model Name</th><th>Release Year</th><th>Base Price</th></tr>
+{% for row in rows %}
+<tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td></tr>
+{% endfor %}
+</table>
+{% else %}
+<p>No devices found for this manufacturer.</p>
+{% endif %}
+<p><a href="/manufacturers">Back to Manufacturers</a> | <a href="/">Home</a></p>
+</body>
+</html>

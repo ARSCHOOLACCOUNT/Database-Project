@@ -1,0 +1,16 @@
+<html>
+<head><title>Manufacturers</title></head>
+<body>
+<h1>Manufacturers</h1>
+{% if rows %}
+<ul>
+{% for row in rows %}
+<li><a href="/manufacturer_devices?manufacturerID={{ row[0] }}">{{ row[1] }}</a></li>
+{% endfor %}
+</ul>
+{% else %}
+<p>No manufacturers added yet.</p>
+{% endif %}
+<p><a href="/">Home</a></p>
+</body>
+</html>
