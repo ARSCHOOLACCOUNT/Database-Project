@@ -1,0 +1,30 @@
+<html>
+<head><title>Add a Device</title></head>
+<body>
+
+<h1>Add a Device</h1>
+<p>Fill this form</p>
+
+<form method="GET" action="/result">
+Model Name: <input type="text" name="modelName" required><br>
+Release Year: <input type="number" name="releaseYear" required><br>
+Base Price: <input type="number" step="0.01" name="basePrice" required><br>
+Manufacturer:
+<select name="manufacturerID" required>
+{% for m in manufacturers %}
+<option value="{{ m[0] }}">{{ m[1] }}</option>
+{% endfor %}
+</select><br>
+Category:
+<select name="categoryID" required>
+{% for c in categories %}
+<option value="{{ c[0] }}">{{ c[1] }}</option>
+{% endfor %}
+</select><br>
+<input type="submit" value="Submit">
+</form>
+
+<p><a href="/">Home</a></p>
+
+</body>
+</html>

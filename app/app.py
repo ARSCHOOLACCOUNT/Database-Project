@@ -14,8 +14,19 @@ def getConnection():
     )
 
 @app.route("/")
-def form():
-    return render_template("form.html")
+def home():
+    return render_template("home.html")
+
+@app.route("/add_device")
+def add_device():
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("select manufacturerID, companyName from Manufacturer")
+    manufacturers = cursor.fetchall()
+    cursor.execute("select categoryID, categoryName from Category")
+    categories = cursor.fetchall()
+    connection.close()
+    return render_template("add_device.html", manufacturers=manufacturers, categories=categories)
 
 @app.route("/result")
 def result():
@@ -23,8 +34,8 @@ def result():
     cursor = connection.cursor()
     modelName = request.args.get("modelName")
     if modelName:
-        query = "insert into Device (modelName, releaseYear, basePrice) values (%s, %s, %s)"
-        cursor.execute(query, (modelName, request.args.get("releaseYear"), request.args.get("basePrice")))
+        query = "insert into Device (modelName, releaseYear, basePrice, manufacturerID, categoryID) values (%s, %s, %s, %s, %s)"
+        cursor.execute(query, (modelName, request.args.get("releaseYear"), request.args.get("basePrice"), request.args.get("manufacturerID"), request.args.get("categoryID")))
         connection.commit()
         connection.close()
         return redirect("/result")
@@ -78,7 +89,12 @@ def delete(deviceID):
 def devices():
     connection = getConnection()
     cursor = connection.cursor()
-    cursor.execute("select deviceID, modelName from Device")
+    cursor.execute(
+        "select Device.deviceID, modelName, releaseYear, basePrice, companyName, categoryName "
+        "from Device "
+        "left join Manufacturer on Device.manufacturerID = Manufacturer.manufacturerID "
+        "left join Category on Device.categoryID = Category.categoryID"
+    )
     rows = cursor.fetchall()
     connection.close()
     return render_template("devices.html", rows=rows)
@@ -383,5 +399,73 @@ def delete_variant(deviceID, variantNumber):
     connection.close()
     return redirect("/variants/" + deviceID)
     
+@app.route("/compare")
+def compare():
+    connection = getConnection()
+    cursor = connection.cursor()
+
+    manufacturerID = request.args.get("manufacturerID")
+    categoryID = request.args.get("categoryID")
+    sort = request.args.get("sort")
+
+    query = (
+        "select Device.deviceID, modelName, releaseYear, basePrice, companyName, categoryName "
+        "from Device "
+        "left join Manufacturer on Device.manufacturerID = Manufacturer.manufacturerID "
+        "left join Category on Device.categoryID = Category.categoryID where 1=1"
+    )
+    params = []
+    if manufacturerID:
+        query += " and Device.manufacturerID = %s"
+        params.append(manufacturerID)
+    if categoryID:
+        query += " and Device.categoryID = %s"
+        params.append(categoryID)
+    if sort == "price_asc":
+        query += " order by basePrice asc"
+    elif sort == "price_desc":
+        query += " order by basePrice desc"
+    elif sort == "name":
+        query += " order by modelName asc"
+
+    cursor.execute(query, params)
+    rows = cursor.fetchall()
+
+    cursor.execute("select manufacturerID, companyName from Manufacturer")
+    manufacturers = cursor.fetchall()
+    cursor.execute("select categoryID, categoryName from Category")
+    categories = cursor.fetchall()
+
+    compareIDs = request.args.getlist("compare")
+    compareRows = []
+    if compareIDs:
+        placeholders = ",".join(["%s"] * len(compareIDs))
+        cursor.execute(
+            "select Device.deviceID, modelName, releaseYear, basePrice, companyName, categoryName "
+            "from Device "
+            "left join Manufacturer on Device.manufacturerID = Manufacturer.manufacturerID "
+            "left join Category on Device.categoryID = Category.categoryID "
+            "where Device.deviceID in (" + placeholders + ")",
+            compareIDs
+        )
+        compareRows = cursor.fetchall()
+
+    connection.close()
+    return render_template(
+        "compare.html",
+        rows=rows,
+        manufacturers=manufacturers,
+        categories=categories,
+        compareRows=compareRows,
+        manufacturerID=manufacturerID,
+        categoryID=categoryID,
+        sort=sort
+    )
+
+
+
+
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000, debug=True)

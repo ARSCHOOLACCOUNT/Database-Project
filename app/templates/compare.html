@@ -1,0 +1,71 @@
+<h2>Compare Devices</h2>
+
+<form method="get" action="/compare">
+  <select name="manufacturerID">
+    <option value="">All Manufacturers</option>
+    {% for m in manufacturers %}
+    <option value="{{ m[0] }}" {% if manufacturerID == m[0]|string %}selected{% endif %}>{{ m[1] }}</option>
+    {% endfor %}
+  </select>
+  <select name="categoryID">
+    <option value="">All Categories</option>
+    {% for c in categories %}
+    <option value="{{ c[0] }}" {% if categoryID == c[0]|string %}selected{% endif %}>{{ c[1] }}</option>
+    {% endfor %}
+  </select>
+  <select name="sort">
+    <option value="">Sort by...</option>
+    <option value="price_asc" {% if sort == "price_asc" %}selected{% endif %}>Price: Low to High</option>
+    <option value="price_desc" {% if sort == "price_desc" %}selected{% endif %}>Price: High to Low</option>
+    <option value="name" {% if sort == "name" %}selected{% endif %}>Name</option>
+  </select>
+  <input type="submit" value="Filter">
+</form>
+
+<form method="get" action="/compare">
+  <input type="hidden" name="manufacturerID" value="{{ manufacturerID or '' }}">
+  <input type="hidden" name="categoryID" value="{{ categoryID or '' }}">
+  <input type="hidden" name="sort" value="{{ sort or '' }}">
+  <table border="1">
+    <tr><th>Compare</th><th>Model</th><th>Year</th><th>Price</th><th>Manufacturer</th><th>Category</th></tr>
+    {% for row in rows %}
+    <tr>
+      <td><input type="checkbox" name="compare" value="{{ row[0] }}"></td>
+      <td>{{ row[1] }}</td>
+      <td>{{ row[2] }}</td>
+      <td>${{ row[3] }}</td>
+      <td>{{ row[4] }}</td>
+      <td>{{ row[5] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <input type="submit" value="Compare Selected">
+</form>
+
+{% if compareRows %}
+<h3>Side by Side</h3>
+<table border="1">
+  <tr>
+    <th>Model</th>
+    {% for d in compareRows %}<th>{{ d[1] }}</th>{% endfor %}
+  </tr>
+  <tr>
+    <td>Manufacturer</td>
+    {% for d in compareRows %}<td>{{ d[4] }}</td>{% endfor %}
+  </tr>
+  <tr>
+    <td>Category</td>
+    {% for d in compareRows %}<td>{{ d[5] }}</td>{% endfor %}
+  </tr>
+  <tr>
+    <td>Year</td>
+    {% for d in compareRows %}<td>{{ d[2] }}</td>{% endfor %}
+  </tr>
+  <tr>
+    <td>Price</td>
+    {% for d in compareRows %}<td>${{ d[3] }}</td>{% endfor %}
+  </tr>
+</table>
+{% endif %}
+
+<p><a href="/devices">Back to devices</a></p>
