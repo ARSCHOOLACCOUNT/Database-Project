@@ -2,6 +2,26 @@
 <head><title>Categories</title></head>
 <body>
 <h1>Categories</h1>
+
+<table border="1">
+<tr><th>Category</th><th>Actions</th></tr>
+{% for row in rows %}
+<tr>
+<td>{{ row[1] }}</td>
+<td><a href="/edit_category/{{ row[0] }}">Edit</a> | <a href="/delete_category_confirm/{{ row[0] }}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Add a Category</h2>
+<form method="GET" action="/categories">
+Name: <input type="text" name="categoryName" required><br>
+Description: <input type="text" name="description"><br>
+Avg Price Range: <input type="text" name="avgPriceRange"><br>
+<input type="submit" value="Add">
+</form>
+
+<h2>Search Devices by Category and Price</h2>
 <form method="GET" action="/category_devices">
 Category:
 <select name="categoryID">
@@ -13,6 +33,7 @@ Min Price: <input type="number" step="0.01" name="minPrice"><br>
 Max Price: <input type="number" step="0.01" name="maxPrice"><br>
 <input type="submit" value="Search">
 </form>
+
 <p><a href="/">Home</a></p>
 </body>
 </html>

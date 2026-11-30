@@ -1,0 +1,18 @@
+<html>
+<head>
+<title>Edit Operating System</title>
+</head>
+<body>
+
+<h1>Edit Operating System</h1>
+
+<form method="GET" action="/update_os">
+<input type="hidden" name="osID" value="{{ os_row[0] }}">
+Name: <input type="text" name="osName" value="{{ os_row[1] }}" required><br>
+Version: <input type="text" name="versionNumber" value="{{ os_row[2] }}" required><br>
+Developer: <input type="text" name="developer" value="{{ os_row[3] }}"><br>
+<input type="submit" value="Update">
+</form>
+
+</body>
+</html>

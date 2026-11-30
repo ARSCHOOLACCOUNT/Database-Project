@@ -1,0 +1,18 @@
+<html>
+<head>
+<title>Edit Manufacturer</title>
+</head>
+<body>
+
+<h1>Edit Manufacturer</h1>
+
+<form method="GET" action="/update_manufacturer">
+<input type="hidden" name="manufacturerID" value="{{ manufacturer[0] }}">
+Company Name: <input type="text" name="companyName" value="{{ manufacturer[1] }}" required><br>
+Country: <input type="text" name="country" value="{{ manufacturer[2] }}"><br>
+Year Founded: <input type="number" name="yearFounded" value="{{ manufacturer[3] }}"><br>
+<input type="submit" value="Update">
+</form>
+
+</body>
+</html>

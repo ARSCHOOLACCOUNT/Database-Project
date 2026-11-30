@@ -114,10 +114,54 @@ def remove_os():
 def os_list():
     connection = getConnection()
     cursor = connection.cursor()
-    cursor.execute("select osID, osName, versionNumber from Operating_System")
+    osName = request.args.get("osName")
+    if osName:
+        query = "insert into Operating_System (osName, versionNumber, Developer) values (%s, %s, %s)"
+        cursor.execute(query, (osName, request.args.get("versionNumber"), request.args.get("developer")))
+        connection.commit()
+        connection.close()
+        return redirect("/os")
+    cursor.execute("select osID, osName, versionNumber, Developer from Operating_System")
     rows = cursor.fetchall()
     connection.close()
     return render_template("os.html", rows=rows)
+
+@app.route("/edit_os/<osID>")
+def edit_os(osID):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("select osID, osName, versionNumber, Developer from Operating_System where osID=%s", (osID,))
+    os_row = cursor.fetchone()
+    connection.close()
+    return render_template("edit_os.html", os_row=os_row)
+
+@app.route("/update_os")
+def update_os():
+    connection = getConnection()
+    cursor = connection.cursor()
+    query = "update Operating_System set osName=%s, versionNumber=%s, Developer=%s where osID=%s"
+    cursor.execute(query, (request.args.get("osName"), request.args.get("versionNumber"), request.args.get("developer"), request.args.get("osID")))
+    connection.commit()
+    connection.close()
+    return redirect("/os")
+
+@app.route("/delete_os_confirm/<osID>")
+def delete_os_confirm(osID):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("select osID, osName from Operating_System where osID=%s", (osID,))
+    os_row = cursor.fetchone()
+    connection.close()
+    return render_template("delete_os_confirm.html", os_row=os_row)
+
+@app.route("/delete_os/<osID>")
+def delete_os(osID):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("delete from Operating_System where osID=%s", (osID,))
+    connection.commit()
+    connection.close()
+    return redirect("/os")
 
 @app.route("/os_devices")
 def os_devices():
@@ -157,10 +201,54 @@ def add_os():
 def manufacturers():
     connection = getConnection()
     cursor = connection.cursor()
+    companyName = request.args.get("companyName")
+    if companyName:
+        query = "insert into Manufacturer (companyName, Country, yearFounded) values (%s, %s, %s)"
+        cursor.execute(query, (companyName, request.args.get("country"), request.args.get("yearFounded")))
+        connection.commit()
+        connection.close()
+        return redirect("/manufacturers")
     cursor.execute("select manufacturerID, companyName from Manufacturer")
     rows = cursor.fetchall()
     connection.close()
     return render_template("manufacturers.html", rows=rows)
+
+@app.route("/edit_manufacturer/<manufacturerID>")
+def edit_manufacturer(manufacturerID):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("select manufacturerID, companyName, Country, yearFounded from Manufacturer where manufacturerID=%s", (manufacturerID,))
+    manufacturer = cursor.fetchone()
+    connection.close()
+    return render_template("edit_manufacturer.html", manufacturer=manufacturer)
+
+@app.route("/update_manufacturer")
+def update_manufacturer():
+    connection = getConnection()
+    cursor = connection.cursor()
+    query = "update Manufacturer set companyName=%s, Country=%s, yearFounded=%s where manufacturerID=%s"
+    cursor.execute(query, (request.args.get("companyName"), request.args.get("country"), request.args.get("yearFounded"), request.args.get("manufacturerID")))
+    connection.commit()
+    connection.close()
+    return redirect("/manufacturers")
+
+@app.route("/delete_manufacturer_confirm/<manufacturerID>")
+def delete_manufacturer_confirm(manufacturerID):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("select manufacturerID, companyName from Manufacturer where manufacturerID=%s", (manufacturerID,))
+    manufacturer = cursor.fetchone()
+    connection.close()
+    return render_template("delete_manufacturer_confirm.html", manufacturer=manufacturer)
+
+@app.route("/delete_manufacturer/<manufacturerID>")
+def delete_manufacturer(manufacturerID):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("delete from Manufacturer where manufacturerID=%s", (manufacturerID,))
+    connection.commit()
+    connection.close()
+    return redirect("/manufacturers")
 
 @app.route("/manufacturer_devices")
 def manufacturer_devices():
@@ -178,10 +266,54 @@ def manufacturer_devices():
 def categories():
     connection = getConnection()
     cursor = connection.cursor()
+    categoryName = request.args.get("categoryName")
+    if categoryName:
+        query = "insert into Category (categoryName, Description, avgPriceRange) values (%s, %s, %s)"
+        cursor.execute(query, (categoryName, request.args.get("description"), request.args.get("avgPriceRange")))
+        connection.commit()
+        connection.close()
+        return redirect("/categories")
     cursor.execute("select categoryID, categoryName from Category")
     rows = cursor.fetchall()
     connection.close()
     return render_template("categories.html", rows=rows)
+
+@app.route("/edit_category/<categoryID>")
+def edit_category(categoryID):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("select categoryID, categoryName, Description, avgPriceRange from Category where categoryID=%s", (categoryID,))
+    category = cursor.fetchone()
+    connection.close()
+    return render_template("edit_category.html", category=category)
+
+@app.route("/update_category")
+def update_category():
+    connection = getConnection()
+    cursor = connection.cursor()
+    query = "update Category set categoryName=%s, Description=%s, avgPriceRange=%s where categoryID=%s"
+    cursor.execute(query, (request.args.get("categoryName"), request.args.get("description"), request.args.get("avgPriceRange"), request.args.get("categoryID")))
+    connection.commit()
+    connection.close()
+    return redirect("/categories")
+
+@app.route("/delete_category_confirm/<categoryID>")
+def delete_category_confirm(categoryID):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("select categoryID, categoryName from Category where categoryID=%s", (categoryID,))
+    category = cursor.fetchone()
+    connection.close()
+    return render_template("delete_category_confirm.html", category=category)
+
+@app.route("/delete_category/<categoryID>")
+def delete_category(categoryID):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("delete from Category where categoryID=%s", (categoryID,))
+    connection.commit()
+    connection.close()
+    return redirect("/categories")
 
 @app.route("/category_devices")
 def category_devices():
@@ -211,10 +343,45 @@ def variants(deviceID):
     cursor = connection.cursor()
     cursor.execute("select modelName from Device where deviceID=%s", (deviceID,))
     device = cursor.fetchone()
+    variantNumber = request.args.get("variantNumber")
+    if variantNumber:
+        query = "insert into Device_Variant (deviceID, variantNumber, Color, storageCapacity, variantPrice) values (%s, %s, %s, %s, %s)"
+        cursor.execute(query, (deviceID, variantNumber, request.args.get("color"), request.args.get("storageCapacity"), request.args.get("variantPrice")))
+        connection.commit()
+        connection.close()
+        return redirect("/variants/" + deviceID)
     cursor.execute("select variantNumber, Color, storageCapacity, variantPrice from Device_Variant where deviceID=%s", (deviceID,))
     rows = cursor.fetchall()
     connection.close()
-    return render_template("variants.html", device=device, rows=rows)
+    return render_template("variants.html", device=device, deviceID=deviceID, rows=rows)
 
+@app.route("/edit_variant/<deviceID>/<variantNumber>")
+def edit_variant(deviceID, variantNumber):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("select deviceID, variantNumber, Color, storageCapacity, variantPrice from Device_Variant where deviceID=%s and variantNumber=%s", (deviceID, variantNumber))
+    variant = cursor.fetchone()
+    connection.close()
+    return render_template("edit_variant.html", variant=variant)
+
+@app.route("/update_variant")
+def update_variant():
+    connection = getConnection()
+    cursor = connection.cursor()
+    query = "update Device_Variant set Color=%s, storageCapacity=%s, variantPrice=%s where deviceID=%s and variantNumber=%s"
+    cursor.execute(query, (request.args.get("color"), request.args.get("storageCapacity"), request.args.get("variantPrice"), request.args.get("deviceID"), request.args.get("variantNumber")))
+    connection.commit()
+    connection.close()
+    return redirect("/variants/" + request.args.get("deviceID"))
+
+@app.route("/delete_variant/<deviceID>/<variantNumber>")
+def delete_variant(deviceID, variantNumber):
+    connection = getConnection()
+    cursor = connection.cursor()
+    cursor.execute("delete from Device_Variant where deviceID=%s and variantNumber=%s", (deviceID, variantNumber))
+    connection.commit()
+    connection.close()
+    return redirect("/variants/" + deviceID)
+    
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000, debug=True)

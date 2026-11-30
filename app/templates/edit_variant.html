@@ -1,0 +1,19 @@
+<html>
+<head>
+<title>Edit Variant</title>
+</head>
+<body>
+
+<h1>Edit Variant</h1>
+
+<form method="GET" action="/update_variant">
+<input type="hidden" name="deviceID" value="{{ variant[0] }}">
+<input type="hidden" name="variantNumber" value="{{ variant[1] }}">
+Color: <input type="text" name="color" value="{{ variant[2] }}"><br>
+Storage Capacity: <input type="text" name="storageCapacity" value="{{ variant[3] }}"><br>
+Price: <input type="number" step="0.01" name="variantPrice" value="{{ variant[4] }}"><br>
+<input type="submit" value="Update">
+</form>
+
+</body>
+</html>

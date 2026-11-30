@@ -2,15 +2,29 @@
 <head><title>Manufacturers</title></head>
 <body>
 <h1>Manufacturers</h1>
-{% if rows %}
-<ul>
+
+<table border="1">
+<tr><th>Company</th><th>Actions</th></tr>
 {% for row in rows %}
-<li><a href="/manufacturer_devices?manufacturerID={{ row[0] }}">{{ row[1] }}</a></li>
+<tr>
+<td>{{ row[1] }}</td>
+<td>
+<a href="/manufacturer_devices?manufacturerID={{ row[0] }}">Devices</a>
+| <a href="/edit_manufacturer/{{ row[0] }}">Edit</a>
+| <a href="/delete_manufacturer_confirm/{{ row[0] }}">Delete</a>
+</td>
+</tr>
 {% endfor %}
-</ul>
-{% else %}
-<p>No manufacturers added yet.</p>
-{% endif %}
+</table>
+
+<h2>Add a Manufacturer</h2>
+<form method="GET" action="/manufacturers">
+Company Name: <input type="text" name="companyName" required><br>
+Country: <input type="text" name="country"><br>
+Year Founded: <input type="number" name="yearFounded"><br>
+<input type="submit" value="Add">
+</form>
+
 <p><a href="/">Home</a></p>
 </body>
 </html>
